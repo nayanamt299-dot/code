@@ -1,0 +1,3495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ModelHub AI</title>
+<link rel="stylesheet" href="main.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    background:#f5faf6;
+    color:#17382a;
+}
+
+button{
+    cursor:pointer;
+}
+
+header{
+    height:70px;
+    background:white;
+    border-bottom:1px solid #dce7df;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.logoIcon{
+    width:38px;
+    height:38px;
+    border-radius:10px;
+    background:#173c2c;
+    color:#baf56d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+nav{
+    display:flex;
+    gap:5px;
+}
+
+nav button{
+    border:none;
+    background:white;
+    padding:10px;
+    color:#52655a;
+}
+
+nav button:hover{
+    background:#edf5ef;
+    border-radius:8px;
+}
+
+main{
+    max-width:1200px;
+    margin:auto;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    min-height:600px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:50px;
+    padding:70px 30px;
+}
+
+.smallTitle{
+    color:#64916c;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:2px;
+    margin-bottom:15px;
+}
+
+.hero h1{
+    font-size:60px;
+    line-height:1.05;
+    margin-bottom:25px;
+}
+
+.hero h1 span{
+    color:#76b675;
+}
+
+.hero p{
+    color:#687970;
+    line-height:1.7;
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.primary{
+    background:#173c2c;
+    color:white;
+    border:none;
+    padding:14px 22px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+.primary:hover{
+    background:#285b42;
+}
+
+.secondary{
+    background:white;
+    border:1px solid #d5e1d8;
+    padding:14px 22px;
+    border-radius:9px;
+    margin-left:8px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    margin-top:45px;
+}
+
+.stats div{
+    border-right:1px solid #d9e4dc;
+    padding-left:15px;
+}
+
+.stats strong{
+    display:block;
+    font-size:24px;
+}
+
+.stats small{
+    color:#78877f;
+}
+
+/* =========================
+   HERO VISUAL
+========================= */
+
+.visual{
+    height:450px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.circle{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    background:radial-gradient(
+        circle at 30% 25%,
+        #e8ffc7,
+        #75b477,
+        #24563d
+    );
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 30px 80px #a5c9af;
+}
+
+.circle span{
+    color:white;
+    font-size:75px;
+    font-weight:bold;
+}
+
+.floatCard{
+    position:absolute;
+    background:white;
+    padding:15px;
+    border-radius:13px;
+    box-shadow:0 15px 40px #b8cdbf;
+    display:flex;
+    gap:10px;
+}
+
+.floatCard small{
+    display:block;
+    color:#728078;
+    margin-top:4px;
+}
+
+.card1{
+    top:50px;
+    left:10px;
+}
+
+.card2{
+    right:0;
+    top:180px;
+}
+
+.card3{
+    bottom:50px;
+    left:60px;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+    padding:70px 30px;
+}
+
+.section h2{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#75837c;
+    margin-bottom:30px;
+}
+
+/* =========================
+   CATEGORIES
+========================= */
+
+.categories{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:15px;
+}
+
+.category{
+    background:white;
+    border:1px solid #dce7df;
+    border-radius:15px;
+    padding:20px;
+    min-height:130px;
+    text-align:left;
+}
+
+.category:hover{
+    transform:translateY(-3px);
+}
+
+.categoryIcon{
+    font-size:27px;
+    margin-bottom:15px;
+}
+
+.category small{
+    display:block;
+    margin-top:10px;
+    color:#799083;
+}
+
+/* =========================
+   MODELS
+========================= */
+
+.models{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.model{
+    background:white;
+    border:1px solid #dce7df;
+    border-radius:17px;
+    padding:22px;
+}
+
+.modelTop{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:12px;
+    background:#e3f3e5;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    color:#315f43;
+}
+
+.model h3{
+    margin-bottom:4px;
+}
+
+.creator{
+    color:#7b8981;
+    font-size:12px;
+}
+
+.verified{
+    margin-left:auto;
+    color:#39804b;
+    font-size:11px;
+}
+
+.tag{
+    display:inline-block;
+    background:#edf5ef;
+    padding:6px 9px;
+    border-radius:6px;
+    color:#557261;
+    font-size:12px;
+    margin:17px 0 10px;
+}
+
+.model p{
+    color:#718079;
+    line-height:1.5;
+    min-height:70px;
+}
+
+.modelInfo{
+    border-top:1px solid #e5ece7;
+    padding-top:15px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    color:#68766e;
+    font-size:12px;
+}
+
+.trust{
+    margin-top:18px;
+}
+
+.trustTop{
+    display:flex;
+    justify-content:space-between;
+    font-size:12px;
+}
+
+.progress{
+    height:7px;
+    background:#e5eee7;
+    border-radius:20px;
+    margin-top:7px;
+    overflow:hidden;
+}
+
+.progress div{
+    height:100%;
+    background:#76b676;
+}
+
+.modelBottom{
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.compare{
+    border:1px solid #d5e1d8;
+    background:white;
+    padding:7px 10px;
+    border-radius:7px;
+}
+
+.demo{
+    background:#173c2c;
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:7px;
+}
+
+.demo:hover{
+    background:#285b42;
+}
+
+/* =========================
+   RECOMMENDER
+========================= */
+
+.recommend{
+    background:#173c2c;
+    color:white;
+    margin:50px 20px;
+    padding:45px;
+    border-radius:25px;
+}
+
+.recommend p{
+    color:#b9cbbf;
+    margin:10px 0 25px;
+}
+
+.question{
+    margin-top:25px;
+}
+
+.question h3{
+    margin:20px 0 10px;
+}
+
+.options{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+}
+
+.options button{
+    padding:11px;
+    border:1px solid #486656;
+    background:transparent;
+    color:white;
+    border-radius:7px;
+}
+
+.options button.selected{
+    background:#baf56d;
+    color:#173c2c;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.feature{
+    background:white;
+    border:1px solid #dce7df;
+    border-radius:15px;
+    padding:25px;
+}
+
+.featureIcon{
+    font-size:30px;
+}
+
+.feature h3{
+    margin:15px 0 10px;
+}
+
+.feature p{
+    color:#718079;
+    line-height:1.6;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    padding:80px 30px;
+    max-width:1200px;
+    margin:auto;
+}
+
+.pageTitle{
+    margin-bottom:40px;
+}
+
+.pageTitle h1{
+    font-size:50px;
+    margin-bottom:12px;
+}
+
+.pageTitle p{
+    color:#708078;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.searchBox{
+    display:flex;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.searchBox input,
+.searchBox select{
+    padding:14px;
+    border:1px solid #d5e1d8;
+    border-radius:9px;
+    background:white;
+}
+
+.searchBox input{
+    flex:1;
+}
+
+/* =========================
+   FORM
+========================= */
+
+.form{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border:1px solid #dce7df;
+    border-radius:18px;
+}
+
+.form label{
+    display:block;
+    font-weight:bold;
+    margin:18px 0 7px;
+}
+
+.form input,
+.form textarea,
+.form select{
+    width:100%;
+    padding:13px;
+    border:1px solid #d5e1d8;
+    border-radius:8px;
+}
+
+.form textarea{
+    min-height:120px;
+}
+
+/* =========================
+   DASHBOARD
+========================= */
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.statCard{
+    background:white;
+    padding:25px;
+    border:1px solid #dce7df;
+    border-radius:15px;
+}
+
+.statCard strong{
+    display:block;
+    font-size:32px;
+}
+
+.statCard span{
+    color:#78877f;
+}
+
+/* =========================
+   TRUST
+========================= */
+
+.trustHero{
+    background:#173c2c;
+    color:white;
+    padding:45px;
+    border-radius:20px;
+    display:flex;
+    gap:30px;
+    align-items:center;
+}
+
+.score{
+    font-size:80px;
+    color:#baf56d;
+    font-weight:bold;
+}
+
+.signal{
+    background:white;
+    padding:20px;
+    border:1px solid #dce7df;
+    margin-top:10px;
+    border-radius:10px;
+}
+
+.signalTop{
+    display:flex;
+    justify-content:space-between;
+}
+
+/* =========================
+   TRY DEMO POPUP
+========================= */
+
+.demoOverlay{
+    position:fixed;
+    inset:0;
+    background:rgba(10,35,25,0.62);
+    backdrop-filter:blur(7px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:9999;
+    animation:fadeIn .2s ease;
+}
+
+.demoModal{
+    width:100%;
+    max-width:620px;
+    max-height:90vh;
+    overflow-y:auto;
+    background:#ffffff;
+    border-radius:18px;
+    padding:30px;
+    position:relative;
+    box-shadow:0 30px 90px rgba(0,0,0,.25);
+    animation:modalIn .25s ease;
+}
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+@keyframes modalIn{
+
+    from{
+        opacity:0;
+        transform:translateY(20px) scale(.97);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+
+}
+
+.closeDemo{
+    position:absolute;
+    right:18px;
+    top:15px;
+    width:35px;
+    height:35px;
+    border:none;
+    background:#edf3ee;
+    border-radius:50%;
+    font-size:25px;
+    color:#486157;
+}
+
+.closeDemo:hover{
+    background:#dce9df;
+}
+
+.demoHeader{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding-right:40px;
+}
+
+.demoIcon{
+    width:48px;
+    height:48px;
+    border-radius:13px;
+    background:#173c2c;
+    color:#baf56d;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:25px;
+}
+
+.demoHeader h2{
+    margin:0;
+    font-size:24px;
+    color:#17382a;
+}
+
+.demoHeader p{
+    margin:5px 0 0;
+    color:#739080;
+    font-size:13px;
+}
+
+.demoDescription{
+    color:#718078;
+    line-height:1.6;
+    margin:25px 0;
+}
+
+.demoLabel{
+    display:block;
+    font-weight:bold;
+    color:#30483c;
+    margin-bottom:8px;
+}
+
+.demoInput{
+    width:100%;
+    min-height:130px;
+    resize:vertical;
+    padding:15px;
+    border:1px solid #d5e2d9;
+    border-radius:10px;
+    outline:none;
+    font-family:Arial,sans-serif;
+    font-size:14px;
+}
+
+.demoInput:focus{
+    border-color:#72a975;
+    box-shadow:0 0 0 3px #e6f2e7;
+}
+
+.runButton{
+    width:100%;
+    margin-top:15px;
+    padding:14px;
+    border:none;
+    border-radius:9px;
+    background:#3da5bd;
+    color:white;
+    font-weight:bold;
+    font-size:15px;
+}
+
+.runButton:hover{
+    background:#318da3;
+}
+
+.demoLoading{
+    margin-top:20px;
+    padding:15px;
+    background:#f0f7f2;
+    border-radius:10px;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    color:#4c6758;
+}
+
+.spinner{
+    width:20px;
+    height:20px;
+    border:3px solid #d5e5d8;
+    border-top-color:#3d7b4d;
+    border-radius:50%;
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+
+    to{
+        transform:rotate(360deg);
+    }
+
+}
+
+.demoResult{
+    margin-top:22px;
+    padding:20px;
+    border-radius:12px;
+    background:#f2f8f3;
+    border:1px solid #dceadf;
+    color:#53665b;
+    line-height:1.65;
+}
+
+.resultTitle{
+    color:#2c6b3c;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+
+.resultText p{
+    margin:10px 0;
+}
+
+.resultText ol,
+.resultText ul{
+    padding-left:25px;
+}
+
+.resultText li{
+    margin:6px 0;
+}
+
+.userQuery{
+    background:white;
+    border:1px solid #dce7df;
+    border-radius:8px;
+    padding:12px;
+    margin:8px 0 15px;
+    color:#52665a;
+    word-break:break-word;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#112f22;
+    color:white;
+    padding:60px 7%;
+    display:grid;
+    grid-template-columns:2fr 1fr 1fr 1fr;
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+footer p,
+footer button{
+    color:#9dafa5;
+}
+
+footer button{
+    display:block;
+    background:none;
+    border:none;
+    padding:7px 0;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:900px){
+
+    nav button:nth-child(n+5){
+        display:none;
+    }
+
+    .hero{
+        grid-template-columns:1fr;
+    }
+
+    .visual{
+        display:none;
+    }
+
+    .categories{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .models{
+        grid-template-columns:1fr;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    footer{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+        gap:20px;
+    }
+
+    .stats div{
+        border:none;
+    }
+
+}
+
+@media(max-width:600px){
+
+    header{
+        height:auto;
+        padding:15px;
+        flex-wrap:wrap;
+    }
+
+    nav{
+        width:100%;
+        overflow:auto;
+    }
+
+    .hero{
+        padding:45px 20px;
+    }
+
+    .hero h1{
+        font-size:42px;
+    }
+
+    .section{
+        padding:50px 20px;
+    }
+
+    .categories{
+        grid-template-columns:1fr;
+    }
+
+    .options{
+        grid-template-columns:1fr 1fr;
+    }
+
+    footer{
+        grid-template-columns:1fr;
+    }
+
+    .pageTitle h1{
+        font-size:38px;
+    }
+
+    .searchBox{
+        flex-direction:column;
+    }
+
+    .demoModal{
+        padding:22px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo" onclick="home()">
+
+        <div class="logoIcon">
+            ✦
+        </div>
+
+        <div>
+            ModelHub <span style="color:#76b675">AI</span>
+        </div>
+
+    </div>
+
+    <nav>
+
+        <button onclick="home()">Home</button>
+
+        <button onclick="marketplace()">
+            Marketplace
+        </button>
+
+        <button onclick="comparePage()">
+            Compare
+        </button>
+
+        <button onclick="deploy()">
+            Deploy
+        </button>
+
+        <button onclick="sell()">
+            Sell Model
+        </button>
+
+        <button onclick="dashboard()">
+            Dashboard
+        </button>
+
+        <button onclick="trust()">
+            Trust
+        </button>
+
+        <button onclick="about()">
+            About
+        </button>
+
+    </nav>
+
+</header>
+
+
+<div id="app"></div>
+
+
+<script>
+
+/* =========================================
+   MODEL DATA
+========================================= */
+
+const models = [
+
+    {
+        name:"AgriVision AI",
+        creator:"GreenField Research",
+        category:"Agriculture AI",
+        description:
+        "Detects crop diseases, pests and nutrient deficiency from a smartphone leaf photo.",
+        rating:"4.9",
+        downloads:"21.4K",
+        trust:94,
+        price:"$9 / month"
+    },
+
+    {
+        name:"FraudShield",
+        creator:"SecureLedger AI",
+        category:"Finance AI",
+        description:
+        "Real-time transaction fraud scoring for payments, wallets and banking applications.",
+        rating:"4.7",
+        downloads:"18.9K",
+        trust:93,
+        price:"$59 / month"
+    },
+
+    {
+        name:"VisionGuard",
+        creator:"NeuralWorks Labs",
+        category:"Computer Vision",
+        description:
+        "Real-time object and safety-hazard detection for cameras and industrial sites.",
+        rating:"4.7",
+        downloads:"48.2K",
+        trust:91,
+        price:"Free Demo"
+    },
+
+    {
+        name:"EduTutor AI",
+        creator:"LearnBridge",
+        category:"Education AI",
+        description:
+        "Explains any topic at the right level and generates quizzes and lesson plans.",
+        rating:"4.8",
+        downloads:"52.7K",
+        trust:90,
+        price:"Free Demo"
+    },
+
+    {
+        name:"MedAssist NLP",
+        creator:"CareLogic AI",
+        category:"Healthcare AI",
+        description:
+        "Summarises clinical notes and extracts important medical information.",
+        rating:"4.6",
+        downloads:"9.8K",
+        trust:89,
+        price:"$49 / month"
+    },
+
+    {
+        name:"ChatForge",
+        creator:"NeuralWorks Labs",
+        category:"Generative AI",
+        description:
+        "Build customer-support chatbots grounded in your own documents.",
+        rating:"4.6",
+        downloads:"41.2K",
+        trust:88,
+        price:"$25 / month"
+    }
+
+];
+
+
+/* =========================================
+   HOME
+========================================= */
+
+function home(){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="hero">
+
+            <div>
+
+                <div class="smallTitle">
+                    HACKATHON DEMO · FULLY INTERACTIVE
+                </div>
+
+                <h1>
+                    Discover, compare
+                    <br>
+                    and deploy
+                    <span>trusted AI</span>
+                </h1>
+
+                <p>
+                    ModelHub AI is an accessible and transparent
+                    marketplace where creators publish AI models
+                    and users can evaluate, compare and deploy
+                    them with confidence.
+                </p>
+
+                <button
+                    class="primary"
+                    onclick="marketplace()">
+
+                    Explore models →
+
+                </button>
+
+                <button
+                    class="secondary"
+                    onclick="sell()">
+
+                    Sell your model
+
+                </button>
+
+                <div class="stats">
+
+                    <div>
+                        <strong>500+</strong>
+                        <small>AI Models</small>
+                    </div>
+
+                    <div>
+                        <strong>120+</strong>
+                        <small>Verified Creators</small>
+                    </div>
+
+                    <div>
+                        <strong>25K+</strong>
+                        <small>Downloads</small>
+                    </div>
+
+                    <div>
+                        <strong>98%</strong>
+                        <small>Verified Models</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="visual">
+
+                <div class="circle">
+                    <span>AI</span>
+                </div>
+
+                <div class="floatCard card1">
+
+                    🌱
+
+                    <div>
+                        <b>AgriVision AI</b>
+                        <small>Trust 94/100</small>
+                    </div>
+
+                </div>
+
+                <div class="floatCard card2">
+
+                    🛡️
+
+                    <div>
+                        <b>FraudShield</b>
+                        <small>Trust 93/100</small>
+                    </div>
+
+                </div>
+
+                <div class="floatCard card3">
+
+                    🎓
+
+                    <div>
+                        <b>EduTutor AI</b>
+                        <small>Trust 90/100</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="smallTitle">
+                EXPLORE
+            </div>
+
+            <h2>
+                Browse by category
+            </h2>
+
+            <p class="subtitle">
+                Find the right AI model for your project.
+            </p>
+
+            <div class="categories">
+
+                ${category("👁️","Computer Vision")}
+
+                ${category("💬","Natural Language Processing")}
+
+                ${category("✨","Generative AI")}
+
+                ${category("🎙️","Speech & Audio")}
+
+                ${category("🎯","Recommendation Systems")}
+
+                ${category("🏥","Healthcare AI")}
+
+                ${category("🌱","Agriculture AI")}
+
+                ${category("💳","Finance AI")}
+
+                ${category("🎓","Education AI")}
+
+                ${category("💼","Business AI")}
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="smallTitle">
+                TOP TRUSTED
+            </div>
+
+            <h2>
+                Popular AI models
+            </h2>
+
+            <p class="subtitle">
+                Highest Trust Scores in the marketplace.
+            </p>
+
+            <div class="models">
+
+                ${models.map(modelCard).join("")}
+
+            </div>
+
+        </section>
+
+
+        <section class="recommend">
+
+            <div class="smallTitle"
+                 style="color:#9bc493">
+
+                SMART RECOMMENDER
+
+            </div>
+
+            <h2>
+                Not sure which model you need?
+            </h2>
+
+            <p>
+                Answer a few questions and we'll
+                recommend a model.
+            </p>
+
+            <div class="question">
+
+                <h3>
+                    What do you want to build?
+                </h3>
+
+                <div class="options">
+
+                    ${option("Chatbot")}
+                    ${option("Image Recognition")}
+                    ${option("Agriculture")}
+                    ${option("Healthcare")}
+                    ${option("Education")}
+                    ${option("Business")}
+
+                </div>
+
+
+                <h3>
+                    What is your budget?
+                </h3>
+
+                <div class="options">
+
+                    ${option("Free")}
+                    ${option("Low")}
+                    ${option("Medium")}
+                    ${option("Premium")}
+
+                </div>
+
+                <br>
+
+                <button
+                    class="primary"
+                    onclick="recommend()">
+
+                    Show recommended models →
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="section">
+
+            <div class="smallTitle">
+                WHY MODELHUB
+            </div>
+
+            <h2>
+                Everything you need in one platform
+            </h2>
+
+            <p class="subtitle">
+                A transparent way to discover and deploy AI.
+            </p>
+
+            <div class="features">
+
+                ${feature(
+                    "🔎",
+                    "Smart discovery",
+                    "Search hundreds of models using categories and filters."
+                )}
+
+                ${feature(
+                    "⚖️",
+                    "Transparent comparison",
+                    "Compare AI models side by side before choosing."
+                )}
+
+                ${feature(
+                    "🛡️",
+                    "Trust Score",
+                    "Seven measurable signals combined into one score."
+                )}
+
+                ${feature(
+                    "🚀",
+                    "One-click deploy",
+                    "Launch a production-ready endpoint in minutes."
+                )}
+
+                ${feature(
+                    "💰",
+                    "Creator monetisation",
+                    "Publish your model and earn from your work."
+                )}
+
+                ${feature(
+                    "♿",
+                    "Accessible by design",
+                    "Simple and accessible interface for everyone."
+                )}
+
+            </div>
+
+        </section>
+
+
+        <section
+            class="section"
+            style="text-align:center">
+
+            <div class="smallTitle">
+                READY TO BUILD WITH AI?
+            </div>
+
+            <h2>
+                Build smarter with trusted models.
+            </h2>
+
+            <p class="subtitle">
+                Explore the marketplace and deploy
+                your first model.
+            </p>
+
+            <button
+                class="primary"
+                onclick="marketplace()">
+
+                Start exploring →
+
+            </button>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+function category(icon,name){
+
+    return `
+
+        <button
+            class="category"
+            onclick="marketplace('${name}')">
+
+            <div class="categoryIcon">
+                ${icon}
+            </div>
+
+            <b>
+                ${name}
+            </b>
+
+            <small>
+                Explore →
+            </small>
+
+        </button>
+
+    `;
+
+}
+
+
+/* =========================================
+   MODEL CARD
+========================================= */
+
+function modelCard(m){
+
+    return `
+
+        <div class="model">
+
+            <div class="modelTop">
+
+                <div class="avatar">
+                    ${m.name.charAt(0)}
+                </div>
+
+                <div>
+
+                    <h3>
+                        ${m.name}
+                    </h3>
+
+                    <div class="creator">
+                        by ${m.creator}
+                    </div>
+
+                </div>
+
+                <div class="verified">
+                    ✓ Verified
+                </div>
+
+            </div>
+
+
+            <div class="tag">
+                ${m.category}
+            </div>
+
+
+            <p>
+                ${m.description}
+            </p>
+
+
+            <div class="modelInfo">
+
+                <span>
+                    ⭐ ${m.rating}
+                </span>
+
+                <span>
+                    ⬇ ${m.downloads}
+                </span>
+
+                <span>
+                    MIT / Commercial
+                </span>
+
+            </div>
+
+
+            <div class="trust">
+
+                <div class="trustTop">
+
+                    <span>
+                        Trust Score
+                    </span>
+
+                    <b>
+                        ${m.trust}/100
+                    </b>
+
+                </div>
+
+                <div class="progress">
+
+                    <div
+                        style="width:${m.trust}%">
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="modelBottom">
+
+                <b>
+                    ${m.price}
+                </b>
+
+                <div>
+
+                    <button
+                        class="compare"
+                        onclick="addCompare('${m.name}')">
+
+                        Compare
+
+                    </button>
+
+                    <button
+                        class="demo"
+                        onclick="openDemo('${m.name}')">
+
+                        Try Demo
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================
+   MARKETPLACE
+========================================= */
+
+function marketplace(categoryFilter=""){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    MARKETPLACE
+                </div>
+
+                <h1>
+                    Discover AI models
+                </h1>
+
+                <p>
+                    Search, filter and find the perfect
+                    model for your project.
+                </p>
+
+            </div>
+
+
+            <div class="searchBox">
+
+                <input
+                    id="search"
+                    placeholder="🔎 Search models..."
+                    onkeyup="filterModels()"
+                >
+
+                <select
+                    id="categoryFilter"
+                    onchange="filterModels()">
+
+                    <option value="">
+                        All categories
+                    </option>
+
+                    <option>
+                        Computer Vision
+                    </option>
+
+                    <option>
+                        Generative AI
+                    </option>
+
+                    <option>
+                        Healthcare AI
+                    </option>
+
+                    <option>
+                        Agriculture AI
+                    </option>
+
+                    <option>
+                        Finance AI
+                    </option>
+
+                    <option>
+                        Education AI
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div
+                class="models"
+                id="modelList">
+
+                ${models.map(modelCard).join("")}
+
+            </div>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+
+    if(categoryFilter){
+
+        document.getElementById(
+            "categoryFilter"
+        ).value = categoryFilter;
+
+        filterModels();
+
+    }
+
+}
+
+
+/* =========================================
+   FILTER
+========================================= */
+
+function filterModels(){
+
+    let search =
+        document.getElementById("search")
+        .value
+        .toLowerCase();
+
+    let category =
+        document.getElementById("categoryFilter")
+        .value;
+
+    let filtered = models.filter(m => {
+
+        let text =
+            (
+                m.name +
+                " " +
+                m.creator +
+                " " +
+                m.category +
+                " " +
+                m.description
+            ).toLowerCase();
+
+        return text.includes(search) &&
+            (
+                category === "" ||
+                m.category === category
+            );
+
+    });
+
+
+    document.getElementById(
+        "modelList"
+    ).innerHTML =
+        filtered.map(modelCard).join("");
+
+}
+
+
+/* =========================================
+   COMPARE
+========================================= */
+
+let compareList = [];
+
+
+function addCompare(name){
+
+    let model =
+        models.find(
+            m => m.name === name
+        );
+
+    if(!compareList.includes(model)){
+
+        if(compareList.length >= 3){
+
+            alert(
+                "You can compare only 3 models."
+            );
+
+            return;
+
+        }
+
+        compareList.push(model);
+
+        alert(
+            name + " added to comparison."
+        );
+
+    }
+
+}
+
+
+function comparePage(){
+
+    if(compareList.length === 0){
+
+        document.getElementById("app").innerHTML = `
+
+            <section class="page">
+
+                <div class="pageTitle">
+
+                    <div class="smallTitle">
+                        COMPARE
+                    </div>
+
+                    <h1>
+                        Compare AI models
+                    </h1>
+
+                    <p>
+                        No models selected.
+                        Add models from the marketplace.
+                    </p>
+
+                </div>
+
+                <button
+                    class="primary"
+                    onclick="marketplace()">
+
+                    Browse models →
+
+                </button>
+
+            </section>
+
+            ${footer()}
+
+        `;
+
+        return;
+
+    }
+
+
+    let rows = [
+
+        ["Creator","creator"],
+        ["Category","category"],
+        ["Rating","rating"],
+        ["Downloads","downloads"],
+        ["Trust Score","trust"],
+        ["Price","price"]
+
+    ];
+
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    COMPARE
+                </div>
+
+                <h1>
+                    Compare AI models
+                </h1>
+
+                <p>
+                    Evaluate models side by side.
+                </p>
+
+            </div>
+
+
+            <div style="overflow:auto">
+
+                <table
+                    style="
+                    width:100%;
+                    border-collapse:collapse;
+                    background:white;
+                    ">
+
+                    <tr>
+
+                        <th style="padding:18px;text-align:left">
+                            Metric
+                        </th>
+
+                        ${compareList.map(m => `
+
+                            <th style="padding:18px">
+                                ${m.name}
+                            </th>
+
+                        `).join("")}
+
+                    </tr>
+
+
+                    ${rows.map(row => `
+
+                        <tr>
+
+                            <td style="
+                                padding:18px;
+                                border-top:1px solid #ddd">
+
+                                <b>
+                                    ${row[0]}
+                                </b>
+
+                            </td>
+
+
+                            ${compareList.map(m => `
+
+                                <td style="
+                                    padding:18px;
+                                    border-top:1px solid #ddd">
+
+                                    ${m[row[1]]}
+
+                                </td>
+
+                            `).join("")}
+
+                        </tr>
+
+                    `).join("")}
+
+                </table>
+
+            </div>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+/* =========================================
+   DEPLOY
+========================================= */
+
+function deploy(){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    DEPLOY
+                </div>
+
+                <h1>
+                    Deploy an AI model
+                </h1>
+
+                <p>
+                    Launch your AI model using a
+                    simple deployment wizard.
+                </p>
+
+            </div>
+
+
+            <div class="form">
+
+                <label>
+                    Select model
+                </label>
+
+                <select id="deployModel">
+
+                    ${models.map(m => `
+                        <option>
+                            ${m.name}
+                        </option>
+                    `).join("")}
+
+                </select>
+
+
+                <label>
+                    Endpoint name
+                </label>
+
+                <input
+                    id="endpoint"
+                    placeholder="my-ai-endpoint"
+                >
+
+
+                <label>
+                    Region
+                </label>
+
+                <select>
+
+                    <option>
+                        Asia Pacific
+                    </option>
+
+                    <option>
+                        Europe
+                    </option>
+
+                    <option>
+                        North America
+                    </option>
+
+                </select>
+
+
+                <label>
+                    Instance
+                </label>
+
+                <select>
+
+                    <option>
+                        Standard
+                    </option>
+
+                    <option>
+                        Performance
+                    </option>
+
+                    <option>
+                        GPU Optimized
+                    </option>
+
+                </select>
+
+                <br><br>
+
+                <button
+                    class="primary"
+                    onclick="deploySuccess()">
+
+                    Deploy model 🚀
+
+                </button>
+
+            </div>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+function deploySuccess(){
+
+    let name =
+        document.getElementById("endpoint")
+        .value ||
+        "my-ai-endpoint";
+
+
+    document.getElementById("app").innerHTML = `
+
+        <section
+            class="page"
+            style="text-align:center">
+
+            <div class="smallTitle">
+                DEPLOYMENT COMPLETE
+            </div>
+
+            <h1>
+                Deployment successful! ✓
+            </h1>
+
+            <p style="margin:20px;color:#718078">
+
+                Your AI endpoint is ready.
+
+            </p>
+
+
+            <div style="
+                background:#173c2c;
+                color:#baf56d;
+                padding:20px;
+                border-radius:10px;
+                max-width:700px;
+                margin:30px auto;
+                word-break:break-all">
+
+                https://api.modelhub.ai/v1/${name}
+
+            </div>
+
+
+            <button
+                class="primary"
+                onclick="marketplace()">
+
+                Explore more models
+
+            </button>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+/* =========================================
+   SELL MODEL
+========================================= */
+
+function sell(){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    CREATOR
+                </div>
+
+                <h1>
+                    Sell your AI model
+                </h1>
+
+                <p>
+                    Publish your model and start earning.
+                </p>
+
+            </div>
+
+
+            <form
+                class="form"
+                onsubmit="publishModel(event)">
+
+                <label>
+                    Model name
+                </label>
+
+                <input
+                    required
+                    placeholder="My AI Model"
+                >
+
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    required
+                    placeholder="Describe your AI model..."
+                ></textarea>
+
+
+                <label>
+                    Category
+                </label>
+
+                <select>
+
+                    <option>
+                        Computer Vision
+                    </option>
+
+                    <option>
+                        Generative AI
+                    </option>
+
+                    <option>
+                        Healthcare AI
+                    </option>
+
+                    <option>
+                        Agriculture AI
+                    </option>
+
+                    <option>
+                        Finance AI
+                    </option>
+
+                    <option>
+                        Education AI
+                    </option>
+
+                </select>
+
+
+                <label>
+                    Price
+                </label>
+
+                <input
+                    type="number"
+                    placeholder="0"
+                >
+
+
+                <label>
+                    Model file
+                </label>
+
+                <input type="file">
+
+                <br><br>
+
+                <button class="primary">
+                    Publish model →
+                </button>
+
+            </form>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+function publishModel(e){
+
+    e.preventDefault();
+
+    alert(
+        "Model submitted successfully for verification!"
+    );
+
+}
+
+
+/* =========================================
+   DASHBOARD
+========================================= */
+
+function dashboard(){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    CREATOR DASHBOARD
+                </div>
+
+                <h1>
+                    Your AI business
+                </h1>
+
+                <p>
+                    Track your models, downloads
+                    and earnings.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard">
+
+                <div class="statCard">
+
+                    <strong>8</strong>
+
+                    <span>
+                        Published Models
+                    </span>
+
+                </div>
+
+
+                <div class="statCard">
+
+                    <strong>42.8K</strong>
+
+                    <span>
+                        Total Downloads
+                    </span>
+
+                </div>
+
+
+                <div class="statCard">
+
+                    <strong>$4,280</strong>
+
+                    <span>
+                        Total Revenue
+                    </span>
+
+                </div>
+
+
+                <div class="statCard">
+
+                    <strong>94</strong>
+
+                    <span>
+                        Average Trust Score
+                    </span>
+
+                </div>
+
+            </div>
+
+            <br><br>
+
+
+            <div class="form">
+
+                <h2>
+                    Model performance
+                </h2>
+
+                <p style="margin-top:20px">
+                    AgriVision AI — 21.4K downloads
+                </p>
+
+                <div class="progress">
+
+                    <div style="width:90%"></div>
+
+                </div>
+
+                <br>
+
+                <p>
+                    PlantDetect Pro — 14.2K downloads
+                </p>
+
+                <div class="progress">
+
+                    <div style="width:70%"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+/* =========================================
+   TRUST
+========================================= */
+
+function trust(){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    TRUST & SAFETY
+                </div>
+
+                <h1>
+                    Trust Score
+                </h1>
+
+                <p>
+                    Every model receives a transparent
+                    score based on multiple signals.
+                </p>
+
+            </div>
+
+
+            <div class="trustHero">
+
+                <div class="score">
+                    94
+                </div>
+
+                <div>
+
+                    <h2>
+                        Excellent trust level
+                    </h2>
+
+                    <p style="
+                        color:#bdcec3;
+                        margin-top:10px">
+
+                        Trust combines quality,
+                        creator reputation, security,
+                        documentation and performance.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <br>
+
+            ${signal("Model Quality",95)}
+
+            ${signal("Creator Reputation",92)}
+
+            ${signal("Security Checks",96)}
+
+            ${signal("Documentation",90)}
+
+            ${signal("Performance",94)}
+
+            ${signal("Community Reviews",87)}
+
+            ${signal("License Transparency",98)}
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+function signal(name,score){
+
+    return `
+
+        <div class="signal">
+
+            <div class="signalTop">
+
+                <span>
+                    ${name}
+                </span>
+
+                <b>
+                    ${score}/100
+                </b>
+
+            </div>
+
+            <div class="progress">
+
+                <div
+                    style="width:${score}%">
+                </div>
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================
+   ABOUT
+========================================= */
+
+function about(){
+
+    document.getElementById("app").innerHTML = `
+
+        <section class="page">
+
+            <div class="pageTitle">
+
+                <div class="smallTitle">
+                    ABOUT MODELHUB
+                </div>
+
+                <h1>
+                    Making AI easier to discover and trust
+                </h1>
+
+                <p>
+                    A transparent marketplace connecting
+                    AI creators with builders.
+                </p>
+
+            </div>
+
+
+            <div class="features">
+
+                ${feature(
+                    "01",
+                    "Discover",
+                    "Search AI models by capability, category, price and licence."
+                )}
+
+                ${feature(
+                    "02",
+                    "Compare",
+                    "Compare accuracy, pricing, popularity and trust scores."
+                )}
+
+                ${feature(
+                    "03",
+                    "Trust",
+                    "Understand why each model receives its Trust Score."
+                )}
+
+                ${feature(
+                    "04",
+                    "Deploy",
+                    "Launch a model through a simple deployment workflow."
+                )}
+
+            </div>
+
+        </section>
+
+        ${footer()}
+
+    `;
+
+}
+
+
+/* =========================================
+   FEATURE
+========================================= */
+
+function feature(icon,title,text){
+
+    return `
+
+        <div class="feature">
+
+            <div class="featureIcon">
+                ${icon}
+            </div>
+
+            <h3>
+                ${title}
+            </h3>
+
+            <p>
+                ${text}
+            </p>
+
+        </div>
+
+    `;
+
+}
+
+
+/* =========================================
+   RECOMMENDER OPTION
+========================================= */
+
+function option(name){
+
+    return `
+
+        <button
+            onclick="selectOption(this)">
+
+            ${name}
+
+        </button>
+
+    `;
+
+}
+
+
+function selectOption(button){
+
+    button.classList.toggle("selected");
+
+}
+
+
+function recommend(){
+
+    alert(
+
+        "Recommended models:\n\n" +
+
+        "1. AgriVision AI\n" +
+
+        "2. VisionGuard\n" +
+
+        "3. EduTutor AI"
+
+    );
+
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+function footer(){
+
+    return `
+
+        <footer>
+
+            <div>
+
+                <h3>
+                    ✦ ModelHub AI
+                </h3>
+
+                <p>
+                    Discover. Trust. Deploy. AI.
+                    <br>
+                    One trusted marketplace for AI models.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Marketplace
+                </h3>
+
+                <button onclick="marketplace()">
+                    Browse models
+                </button>
+
+                <button onclick="comparePage()">
+                    Compare
+                </button>
+
+                <button onclick="deploy()">
+                    Deploy
+                </button>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Creators
+                </h3>
+
+                <button onclick="sell()">
+                    Sell your model
+                </button>
+
+                <button onclick="dashboard()">
+                    Creator dashboard
+                </button>
+
+                <button onclick="trust()">
+                    Verification
+                </button>
+
+            </div>
+
+
+            <div>
+
+                <h3>
+                    Platform
+                </h3>
+
+                <button onclick="about()">
+                    About
+                </button>
+
+                <button onclick="trust()">
+                    Trust & Safety
+                </button>
+
+            </div>
+          <section class="section">
+
+    <div class="smallTitle">
+        FAQ
+    </div>
+
+    <h2>
+        Common questions about AI Marketplace
+    </h2>
+
+    <p class="subtitle">
+        Learn how ModelHub AI can be used.
+    </p>
+
+    <div class="features">
+
+        ${feature(
+            "🤖",
+            "What is an AI marketplace?",
+            "An AI marketplace is a platform where users can discover, compare, purchase and deploy AI models created by different developers."
+        )}
+
+        ${feature(
+            "🔎",
+            "How do I find an AI model?",
+            "Search models by name, category, creator or capability and use the available filters to find the right model."
+        )}
+
+        ${feature(
+            "⚖️",
+            "Can I compare AI models?",
+            "Yes. You can select up to three models and compare their rating, downloads, Trust Score, category and price."
+        )}
+
+        ${feature(
+            "🛡️",
+            "What is Trust Score?",
+            "Trust Score evaluates model quality, creator reputation, security, documentation, performance, community reviews and license transparency."
+        )}
+
+        ${feature(
+            "🚀",
+            "How do I deploy a model?",
+            "Select a model, enter an endpoint name, choose a region and instance, and click Deploy Model."
+        )}
+
+        ${feature(
+            "💰",
+            "Can I sell my AI model?",
+            "Yes. AI creators can publish their models, set pricing, submit them for verification and earn revenue."
+        )}
+
+    </div>
+
+</section>  
+
+        </footer>
+
+    `;
+
+}
+
+
+/* =====================================================
+   TRY DEMO POPUP
+===================================================== */
+
+function openDemo(modelName){
+
+    document.body.insertAdjacentHTML(
+        "beforeend",
+
+        `
+
+        <div
+            class="demoOverlay"
+            id="demoOverlay"
+            onclick="closeDemoOutside(event)">
+
+            <div
+                class="demoModal"
+                onclick="event.stopPropagation()">
+
+
+                <button
+                    class="closeDemo"
+                    onclick="closeDemo()">
+
+                    ×
+
+                </button>
+
+
+                <div class="demoHeader">
+
+                    <div class="demoIcon">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <h2>
+                            AI Model Demo
+                        </h2>
+
+                        <p>
+                            ${modelName}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <p class="demoDescription">
+
+                    Try this AI model with your own input.
+                    Enter a question or task and see the
+                    model response.
+
+                </p>
+
+
+                <label class="demoLabel">
+                    Enter your input
+                </label>
+
+
+                <textarea
+                    id="demoInput"
+                    class="demoInput"
+                    placeholder="Example: Give some topics related to Python concepts..."
+                ></textarea>
+
+
+                <button
+                    class="runButton"
+                    onclick="runDemo('${modelName}')">
+
+                    ▶ Run Model
+
+                </button>
+
+
+                <div
+                    id="demoLoading"
+                    class="demoLoading"
+                    style="display:none">
+
+                    <div class="spinner"></div>
+
+                    <span>
+                        Running ${modelName}...
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="demoResult"
+                    class="demoResult"
+                    style="display:none">
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+        `
+    );
+
+}
+
+
+/* =========================================
+   CLOSE DEMO
+========================================= */
+
+function closeDemo(){
+
+    const popup =
+        document.getElementById(
+            "demoOverlay"
+        );
+
+    if(popup){
+
+        popup.remove();
+
+    }
+
+}
+
+
+/* CLOSE WHEN CLICKING OUTSIDE */
+
+function closeDemoOutside(event){
+
+    if(
+        event.target.id ===
+        "demoOverlay"
+    ){
+
+        closeDemo();
+
+    }
+
+}
+
+
+/* =========================================
+   RUN DEMO
+========================================= */
+
+function runDemo(modelName){
+
+    const input =
+        document.getElementById(
+            "demoInput"
+        ).value.trim();
+
+
+    const result =
+        document.getElementById(
+            "demoResult"
+        );
+
+
+    const loading =
+        document.getElementById(
+            "demoLoading"
+        );
+
+
+    if(!input){
+
+        alert(
+            "Please enter your question or task."
+        );
+
+        return;
+
+    }
+
+
+    /* Show loading */
+
+    loading.style.display = "flex";
+
+    result.style.display = "none";
+
+
+    /*
+       Demo processing.
+       This is the frontend demonstration.
+    */
+
+    setTimeout(function(){
+
+        loading.style.display = "none";
+
+
+        let answer =
+            generateDemoResponse(
+                modelName,
+                input
+            );
+
+
+        result.innerHTML = `
+
+            <div class="resultTitle">
+
+                ✓ Model Result
+
+            </div>
+
+
+            <div class="resultText">
+
+                ${answer}
+
+            </div>
+
+        `;
+
+
+        result.style.display = "block";
+
+
+    },1200);
+
+}
+
+
+/* =========================================
+   GENERATE DEMO RESPONSE
+========================================= */
+
+function generateDemoResponse(
+    modelName,
+    input
+){
+
+    const text =
+        input.toLowerCase();
+     /* =========================
+   AI MARKETPLACE QUESTIONS
+========================= */
+
+if(
+    text.includes("what is ai marketplace") ||
+    text.includes("what is an ai marketplace")
+){
+
+    return `
+        <p>
+            <strong>AI Marketplace</strong> is a platform
+            where users can discover, compare, purchase
+            and deploy AI models created by different developers.
+        </p>
+
+        <p>
+            ModelHub AI provides a simple way to find
+            trusted AI models for different applications.
+        </p>
+
+        <p>
+            <strong>Main benefits:</strong>
+        </p>
+
+        <ul>
+            <li>Discover AI models</li>
+            <li>Compare different models</li>
+            <li>Check Trust Scores</li>
+            <li>Try AI models</li>
+            <li>Deploy models</li>
+            <li>Allow creators to sell models</li>
+        </ul>
+    `;
+}
+
+
+if(
+    text.includes("how does modelhub work") ||
+    text.includes("how does ai marketplace work")
+){
+
+    return `
+        <p>
+            ModelHub AI works in five simple steps:
+        </p>
+
+        <ol>
+            <li>Search for an AI model.</li>
+            <li>Filter models by category.</li>
+            <li>Compare different models.</li>
+            <li>Try the model using the demo.</li>
+            <li>Deploy the selected model.</li>
+        </ol>
+
+        <p>
+            This makes AI model discovery easier,
+            transparent and accessible.
+        </p>
+    `;
+}
+
+
+if(
+    text.includes("trust score") ||
+    text.includes("how is trust calculated")
+){
+
+    return `
+        <p>
+            The ModelHub AI Trust Score measures
+            how trustworthy an AI model is.
+        </p>
+
+        <p>
+            It considers:
+        </p>
+
+        <ul>
+            <li>Model Quality</li>
+            <li>Creator Reputation</li>
+            <li>Security Checks</li>
+            <li>Documentation</li>
+            <li>Performance</li>
+            <li>Community Reviews</li>
+            <li>License Transparency</li>
+        </ul>
+
+        <p>
+            A higher score indicates a stronger
+            trust profile.
+        </p>
+    `;
+}
+
+
+if(
+    text.includes("how can i sell") ||
+    text.includes("sell my model") ||
+    text.includes("sell ai model")
+){
+
+    return `
+        <p>
+            Developers can sell their AI models
+            through ModelHub AI.
+        </p>
+
+        <ol>
+            <li>Open <strong>Sell Model</strong>.</li>
+            <li>Enter the model name.</li>
+            <li>Add the model description.</li>
+            <li>Select a category.</li>
+            <li>Set the price.</li>
+            <li>Upload the model.</li>
+            <li>Submit it for verification.</li>
+        </ol>
+    `;
+}
+
+
+if(
+    text.includes("how do i deploy") ||
+    text.includes("deploy model")
+){
+
+    return `
+        <p>
+            You can deploy an AI model using the
+            ModelHub deployment workflow.
+        </p>
+
+        <ol>
+            <li>Select an AI model.</li>
+            <li>Enter an endpoint name.</li>
+            <li>Select a region.</li>
+            <li>Select an instance type.</li>
+            <li>Click <strong>Deploy Model</strong>.</li>
+        </ol>
+
+        <p>
+            After deployment, the platform provides
+            an API endpoint for the model.
+        </p>
+    `;
+}
+
+
+if(
+    text.includes("compare models") ||
+    text.includes("compare ai")
+){
+
+    return `
+        <p>
+            Yes. ModelHub AI allows users to compare
+            up to three AI models.
+        </p>
+
+        <p>
+            You can compare:
+        </p>
+
+        <ul>
+            <li>Creator</li>
+            <li>Category</li>
+            <li>Rating</li>
+            <li>Downloads</li>
+            <li>Trust Score</li>
+            <li>Price</li>
+        </ul>
+    `;
+}   
+
+
+    /* =========================
+       PYTHON
+    ========================= */
+
+    if(
+        text.includes("python") ||
+        text.includes("python concept")
+    ){
+
+        return `
+
+            <p>
+                The <strong>${modelName}</strong>
+                model successfully processed
+                your request.
+            </p>
+
+            <p>
+                <strong>
+                    Important Python concepts:
+                </strong>
+            </p>
+
+
+            <ol>
+
+                <li>
+                    Variables and Data Types
+                </li>
+
+                <li>
+                    Conditional Statements
+                </li>
+
+                <li>
+                    Loops
+                </li>
+
+                <li>
+                    Functions
+                </li>
+
+                <li>
+                    Lists and Tuples
+                </li>
+
+                <li>
+                    Dictionaries and Sets
+                </li>
+
+                <li>
+                    Object-Oriented Programming
+                </li>
+
+                <li>
+                    Exception Handling
+                </li>
+
+                <li>
+                    File Handling
+                </li>
+
+                <li>
+                    Modules and Packages
+                </li>
+
+            </ol>
+
+
+            <p>
+
+                <strong>
+                    Recommended learning path:
+                </strong>
+
+            </p>
+
+
+            <p>
+
+                Variables →
+                Conditions →
+                Loops →
+                Functions →
+                Data Structures →
+                OOP
+
+            </p>
+
+        `;
+
+    }
+
+
+    /* =========================
+       AGRICULTURE
+    ========================= */
+
+    if(
+        text.includes("plant") ||
+        text.includes("crop") ||
+        text.includes("agriculture") ||
+        text.includes("disease")
+    ){
+
+        return `
+
+            <p>
+
+                The model analysed your
+                agriculture-related request.
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Possible areas to check:
+                </strong>
+
+            </p>
+
+
+            <ul>
+
+                <li>
+                    Leaf colour and texture
+                </li>
+
+                <li>
+                    Visible spots or lesions
+                </li>
+
+                <li>
+                    Water stress
+                </li>
+
+                <li>
+                    Nutrient deficiency
+                </li>
+
+                <li>
+                    Pest damage
+                </li>
+
+                <li>
+                    Environmental conditions
+                </li>
+
+            </ul>
+
+
+            <p>
+
+                For an accurate diagnosis,
+                provide a clear image of the
+                affected plant.
+
+            </p>
+
+        `;
+
+    }
+
+
+    /* =========================
+       EDUCATION
+    ========================= */
+
+    if(
+        text.includes("learn") ||
+        text.includes("education") ||
+        text.includes("study") ||
+        text.includes("explain")
+    ){
+
+        return `
+
+            <p>
+
+                Here is a simple explanation
+                generated by ${modelName}:
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Step 1:
+                </strong>
+
+                Understand the basic concept.
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Step 2:
+                </strong>
+
+                Learn the important terminology.
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Step 3:
+                </strong>
+
+                Practice with simple examples.
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Step 4:
+                </strong>
+
+                Solve practical problems.
+
+            </p>
+
+
+            <p>
+
+                <strong>
+                    Step 5:
+                </strong>
+
+                Test your understanding with a quiz.
+
+            </p>
+
+        `;
+
+    }
+
+
+    /* =========================
+       DEFAULT RESPONSE
+    ========================= */
+
+    return `
+
+        <p>
+
+            The <strong>${modelName}</strong>
+            model successfully processed
+            your input.
+
+        </p>
+
+
+        <p>
+
+            <strong>
+                Your input:
+            </strong>
+
+        </p>
+
+
+        <div class="userQuery">
+
+            ${escapeHTML(input)}
+
+        </div>
+
+
+        <p>
+
+            <strong>
+                Model response:
+            </strong>
+
+        </p>
+
+
+        <p>
+
+            Based on your request, the model
+            recommends breaking the problem
+            into smaller steps, identifying
+            the important requirements, and
+            then applying an appropriate solution.
+
+        </p>
+
+
+        <p>
+
+            This demonstration shows how the
+            selected AI model can process user
+            input and return a structured response.
+
+        </p>
+
+    `;
+
+}
+
+
+/* =========================================
+   ESCAPE USER INPUT
+========================================= */
+
+function escapeHTML(text){
+
+    return text
+
+        .replace(/&/g,"&amp;")
+
+        .replace(/</g,"&lt;")
+
+        .replace(/>/g,"&gt;")
+
+        .replace(/"/g,"&quot;")
+
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* =========================================
+   START WEBSITE
+========================================= */
+
+home();
+
+</script>
+
+</body>
+</html>
